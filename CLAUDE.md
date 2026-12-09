@@ -16,16 +16,13 @@ The guard runs from two places, so that a session is protected whether or
 not anything outside the clone is available.
 
 Cloud sessions run the copies committed to this repo. The repo's
-`.claude/settings.json` registers two PreToolUse hooks, both run from
-`$CLAUDE_PROJECT_DIR/.claude/hooks/`: `sql-guard.mjs` on `execute_sql`, and
-`guard.mjs` on Bash plus the Supabase and GitHub write tools. These copies
-are checked in deliberately.
+`.claude/settings.json` registers one PreToolUse hook, run from
+`$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs`, on Bash plus the Supabase
+and GitHub write tools. This copy is checked in deliberately.
 
 Local Mac sessions run the global copy instead, registered in
 `~/.claude/settings.json` and loaded from
-`~/projects/claude-guard/guard.mjs`, with `~/.claude/hooks/sql-guard.mjs`
-beside it. Either way, `sql-guard.mjs` covers `execute_sql`: it allows reads
-and asks on writes.
+`~/projects/claude-guard/guard.mjs`.
 
 `~/projects/claude-guard` is the source of truth. The in-repo copies must be
 refreshed from it whenever the guard changes. Skipping that refresh fails
@@ -33,8 +30,7 @@ silently: cloud sessions simply keep running an older, weaker guard than
 local ones.
 
 The repo's `.claude/settings.json` still contributes a static permission
-layer of its own: `Read` denies on `.env` paths, and `ask` on `git push`,
-`rm`, `sudo`, and `apply_migration`.
+layer of its own: `Read` denies on `.env` paths, and `ask` is empty.
 
 ### Checking that it is live
 

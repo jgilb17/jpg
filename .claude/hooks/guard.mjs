@@ -15,9 +15,8 @@ import { homedir } from 'node:os'
    unattended; on the Mac you run them yourself, which the guard never touches.
 
    TIER TWO, denied only in AUTONOMOUS modes: git push, rm, sudo, and bash-level
-   drop/truncate/delete. In an attended "default"-mode session these keep
-   prompting through the settings ask rules so you approve them yourself; in
-   cloud and scheduled runs they are denied outright, which is fail-closed.
+   drop/truncate/delete. In cloud and scheduled runs they are denied outright,
+   which is fail-closed.
 
    permission_mode tells attended from autonomous. Anything that is not
    "default" (and not "plan") is treated as autonomous. A degraded session (the
@@ -72,7 +71,7 @@ if (tool === 'Bash') {
 
   if (/\.claude\/settings|guard\.mjs|obsidian-recall-safe\.sh|obsidian-session-end\.sh/i.test(cmd)) deny('command touches guardrail or authority-bearing hook files')
 
-  /* TIER TWO — autonomous (or degraded) only; attended sessions prompt via settings rules.
+  /* TIER TWO — autonomous (or degraded) only.
      Checked per shell segment. Quoted prose in git commit/tag, gh pr/issue/release and grep/rg
      is ignored, except double-quoted text containing $( or a backtick, which the shell runs. */
   if (AUTONOMOUS) {
