@@ -22,7 +22,6 @@ Strategic HTML presentation design with data visualization.
 
 | Subcommand | Description | Reference |
 |------------|-------------|-----------|
-| `create` | Create strategic presentation slides | `references/create.md` |
 
 ## References (Knowledge Base)
 
